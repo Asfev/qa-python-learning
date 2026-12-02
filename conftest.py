@@ -41,3 +41,23 @@ def temp_report():
     yield path
     if os.path.exists(path):
         os.remove(path)
+
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+@pytest.fixture
+def api_base_url():
+    return os.getenv('API_BASE_URL')
+
+
+@pytest.fixture
+def api_timeout():
+    return int(os.getenv('API_TIMEOUT', '5'))
+
+
+@pytest.fixture
+def api_http_client(api_base_url, api_timeout):
+    return {'base': api_base_url, 'timeout': api_timeout}

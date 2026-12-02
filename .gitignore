@@ -12,3 +12,7 @@ missing.json
 fixture_temp.txt
 api_report.txt
 *.log
+.env
+.env.local
+.env.*.local
+!.env.example
