@@ -1,5 +1,6 @@
 import pytest
 import os
+import requests
 
 @pytest.fixture
 def sample_bug():
@@ -61,3 +62,19 @@ def api_timeout():
 @pytest.fixture
 def api_http_client(api_base_url, api_timeout):
     return {'base': api_base_url, 'timeout': api_timeout}
+
+
+@pytest.fixture
+def api_session():
+    with requests.Session() as s:
+        s.headers.update({'Accept': 'application/json', 'User-Agent': 'qa-tests/1.0'})
+        yield s
+
+
+@pytest.fixture
+def typed_api_session(api_base_url, api_timeout):
+    with requests.Session() as s:
+        s.headers.update({'Accept': 'application/json'})
+        s.base_url = api_base_url          # своё поле — допустимо
+        s.timeout = api_timeout
+        yield s

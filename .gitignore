@@ -16,3 +16,4 @@ api_report.txt
 .env.local
 .env.*.local
 !.env.example
+reports/
