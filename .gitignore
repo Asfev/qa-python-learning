@@ -17,3 +17,5 @@ api_report.txt
 .env.*.local
 !.env.example
 reports/
+htmlcov/
+.coverage

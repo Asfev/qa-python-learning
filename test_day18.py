@@ -59,3 +59,17 @@ def test_get_user_not_found(mocker):
     user = get_user(999)
 
     assert user is None
+
+
+def test_timeout_error_in_get_user(mocker):
+    # 1. Патчим запрос ВНУТРИ api_client
+    mock_get = mocker.patch('api_client.requests.get')
+    
+    # 2. Говорим: когда вызовут get(), выброси Timeout
+    mock_get.side_effect = requests.exceptions.Timeout("Сервер не ответил")
+    
+    # 3. Вызываем нашу функцию
+    user = get_user(1)
+    
+    # 4. Проверяем, что сработал except и вернулась строка
+    assert user == 'Timeout Error'

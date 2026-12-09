@@ -1,0 +1,9 @@
+[run]
+omit =
+    */test_*.py
+    */conftest.py
+    day*.py
+    review*.py
+    utils.py
+    hello.py
+    schemas.py

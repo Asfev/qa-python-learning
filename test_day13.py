@@ -2,7 +2,7 @@ import pytest
 
 
 def parse_positive(value):
-    """Приводит к int, требует > 0, иначе ValueError."""
+   #"""Приводит к int, требует > 0, иначе ValueError."""
     n = int(value)
     if n <= 0:
         raise ValueError(f'Not positive: {n}')
@@ -10,7 +10,7 @@ def parse_positive(value):
 
 
 def check_status(code):
-    """2xx → success, 3xx → redirect, 4xx → client error, 5xx → server error, иначе → unknown."""
+    #"""2xx → success, 3xx → redirect, 4xx → client error, 5xx → server error, иначе → unknown."""
     if 200 <= code < 300:
         return 'success'
     if 300 <= code < 400:
