@@ -3,7 +3,7 @@ import pytest
 
 
 @pytest.fixture(params=['https://api.dev', 'https://api.staging', 'https://api.prod'], ids=['dev', 'staging', 'prod'])
-def base_url(request):
+def mock_base_url(request):
     return request.param
 
 
@@ -11,8 +11,8 @@ def test_url_https(base_url):
     assert base_url.startswith('https://')
 
 
-def test_url_contains_api(base_url):
-    assert 'api' in base_url
+def test_url_contains_api(mock_base_url):
+    assert 'api' in mock_base_url
 
 # Задача 2. request.param — обработка
 @ pytest.fixture(params=[200, 404, 500], ids=['ok', 'not found', 'server-error'])

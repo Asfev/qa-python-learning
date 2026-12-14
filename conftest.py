@@ -7,12 +7,12 @@ def sample_bug():
     return {'id': 1, 'severity': 'high', 'status': 'open'}
 
 @pytest.fixture
-def base_url():
+def mock_base_url():
     return 'https://api.example.com'
 
 @pytest.fixture
-def users_endpoint(base_url):
-    return f'{base_url}/users'
+def users_endpoint(mock_base_url):
+    return f'{mock_base_url}/users'
 
 @pytest.fixture
 def per_test():
@@ -31,8 +31,8 @@ def auth_headers():
     return {'Authorization': 'token abc123', 'Content-Type': 'application/json'}
 
 @pytest.fixture
-def api_client(base_url, auth_headers):
-    return {'url': base_url, 'headers': auth_headers}
+def api_client(mock_base_url, auth_headers):
+    return {'url': mock_base_url, 'headers': auth_headers}
 
 @pytest.fixture
 def temp_report():
@@ -78,3 +78,8 @@ def typed_api_session(api_base_url, api_timeout):
         s.base_url = api_base_url          # своё поле — допустимо
         s.timeout = api_timeout
         yield s
+
+
+@pytest.fixture(scope="session", autouse=True)
+def configure_test_id(playwright):
+    playwright.selectors.set_test_id_attribute("data-test")
