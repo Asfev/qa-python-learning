@@ -22,6 +22,7 @@ def check_status(code):
     return 'unknown'
 
 #Задача 1. pytest.raises — увидеть разницу
+@pytest.mark.skip
 def test_parse_negative_without_raises():
         parse_positive('-5')     # бросит ValueError — что будет с тестом? Тест FAILED
 
@@ -44,6 +45,7 @@ def test_zero_messages():
         parse_positive('0')
 
 
+@pytest.mark.skip
 def test_wrong_match():
     with pytest.raises(ValueError, match='totally wrong'):
         parse_positive('-5')

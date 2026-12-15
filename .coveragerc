@@ -7,3 +7,4 @@ omit =
     utils.py
     hello.py
     schemas.py
+    */archive/*

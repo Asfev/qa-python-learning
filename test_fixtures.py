@@ -35,8 +35,8 @@ def test_file_content(temp_file):
 #Вопрос: что будет, если убрать teardown (os.remove после yield)? Файл останется? Проверь — запусти, посмотри ls. Файл остается
 
 #Задача 3. Перенос в conftest.py
-def test_base_url(base_url):
-    assert base_url.startswith('https')
+def test_base_url(mock_base_url):
+    assert mock_base_url.startswith('https')
 
 #Вопрос: почему test_fixtures.py не импортирует conftest.py, а фикстуры видны? Потому что pytest ищет от текущей папки и ниже все тесты с префиксом test и фикстуры из файла conftest.py
 

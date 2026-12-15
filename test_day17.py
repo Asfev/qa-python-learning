@@ -86,12 +86,12 @@ def test_empty_list_fails_min_items():
 def test_full_api_with_schema(typed_api_session):
     s = typed_api_session
     # GET одного поста
-    r = s.get(f'{s.mock_base_url}/posts/1', timeout=s.timeout)
+    r = s.get(f'{s.base_url}/posts/1', timeout=s.timeout)
     assert r.status_code == 200
     validate(instance=r.json(), schema=POST_SCHEMA)
 
     # GET списка постов с query
-    r = s.get(f'{s.mock_base_url}/posts', params={'userId': 1, '_limit': 3}, timeout=s.timeout)
+    r = s.get(f'{s.base_url}/posts', params={'userId': 1, '_limit': 3}, timeout=s.timeout)
     assert r.status_code == 200
     posts = r.json()
     assert len(posts) == 3
@@ -100,7 +100,7 @@ def test_full_api_with_schema(typed_api_session):
 
     # POST нового
     r = s.post(
-        f'{s.mock_base_url}/posts',
+        f'{s.base_url}/posts',
         json={'title': 'T', 'body': 'B', 'userId': 1},
         timeout=s.timeout,
     )
@@ -110,7 +110,7 @@ def test_full_api_with_schema(typed_api_session):
 
 def test_404_raises(typed_api_session):
     s = typed_api_session
-    r = s.get(f'{s.mock_base_url}/posts/99999', timeout=s.timeout)
+    r = s.get(f'{s.base_url}/posts/99999', timeout=s.timeout)
     assert r.status_code == 404
     with pytest.raises(requests.exceptions.HTTPError):
         r.raise_for_status()

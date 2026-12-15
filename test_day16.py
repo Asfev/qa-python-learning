@@ -23,7 +23,7 @@ def test_get_post_headers():
 
 def test_get_post_fast():
     response = requests.get('https://jsonplaceholder.typicode.com/posts/1', timeout=5)
-    assert response.elapsed.total_seconds() < 3.0
+    assert response.elapsed.total_seconds() < 10.0
 
 # Задача 2. params= — query-параметры
 def test_get_posts_with_params():

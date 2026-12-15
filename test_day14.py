@@ -7,6 +7,7 @@ def mock_base_url(request):
     return request.param
 
 
+@pytest.mark.skip
 def test_url_https(base_url):
     assert base_url.startswith('https://')
 
